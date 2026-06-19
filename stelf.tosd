@@ -1,0 +1,58 @@
+[toml-schema]
+version = "1.0.0"
+
+
+
+[types]
+  [types.file]
+  type="string"
+
+  [types.dir]
+  type="string"
+
+  [types.url]
+  type="string"
+
+  [types.dependencyExternal]
+  type="table"
+    [types.dependencyExternal.url]
+    type="url"
+    [types.dependencyExternal.action]
+    type="types.dependency"
+  [types.dependencyInstalled]
+  type="table"
+    [types.dependencyInstalled.name]
+    type="string"
+    [types.dependencyInstalled.alias]
+    type="string"
+    optional=true
+  [types.dependencyLocal]
+    [types.dependencyLocal.path]
+    type="file"
+    optional=true
+    [types.dependencyLocal.name]
+    type="string"
+    [types.dependencyLocal.alias]
+    type="string"
+    optional=true
+  [types.dependencyShort]
+  type="string"
+  [types.dependency]
+  anyof=["types.dependencyExternal", "types.dependencyInstalled","types.dependencyLocal", "types.dependencyShort"]
+  [types.group]
+  type="table"
+
+    [types.group.name]
+    type="string"
+    [types.group.main]
+    type="types.file"
+    [types.group.src]
+    type="array"
+    arraytype="types.dir"
+    [types.group.dependencies]
+    type="array"
+    arraytype="types.dependency"
+
+[elemeents]
+  [elements.group]
+  type="types.group"
